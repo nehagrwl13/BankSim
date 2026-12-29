@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw Money | BankSim</title>
+    <link rel="stylesheet" href="{{ url_for('banking.static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>BankSim</h1>
+        <p>Withdraw Money</p>
+    </header>
+
+    <main>
+        <h2>Withdraw Money from Account</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Account ID</label>
+            <input type="text" name="account_id" required>
+
+            <br><br>
+
+            <label>Withdrawal Amount (₹)</label>
+            <input type="number" name="amount" min="0.01" step="0.01" required>
+
+            <br><br>
+
+            <button type="submit">Withdraw Money</button>
+        </form>
+
+        <br>
+        <a href="{{ url_for('banking.home') }}" class="back-btn">
+           ← Back to Dashboard
+        </a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | BankSim</title>
+    <link rel="stylesheet" href="{{ url_for('banking.static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>BankSim</h1>
+        <p>Create New Bank Account</p>
+    </header>
+
+    <main>
+        <h2>Open a new account</h2>
+         {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+    <form method="POST">
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" required>
+        <br><br>
+        <label>Account Type</label>
+        <select name="account_type" required>
+            <option value="">Select Account Type</option>
+            <option value="SAVINGS">SAVINGS</option>
+            <option value="CURRENT">CURRENT</option>
+        </select>
+        <br><br>
+
+        <label>Initial Balance</label>
+        <input type="number" name="initial_balance" min="0" step="0.01" required>
+        <br><br>
+        <button type="submit">Create Account</button>
+    </form>
+    <br>
+    <a href="{{ url_for('banking.home') }}" class="back-btn">
+    ← Back to Dashboard
+    </a>
+    </main>
+    
+</body>
+</html>

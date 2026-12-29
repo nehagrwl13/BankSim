@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankSim | Banking Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('banking.static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🏦 BankSim</h1>
+    <p>Smart Banking Management System</p>
+</header>
+
+<main>
+
+    <h2>Welcome to BankSim 👋</h2>
+    <p>Manage your banking operations securely and efficiently.</p>
+
+    <section class="dashboard-cards">
+
+        <a href="{{ url_for('banking.create_account') }}" class="card">
+            <h3>👤 Create Account</h3>
+            <p>Open a new bank account easily and securely.</p>
+        </a>
+
+        <a href="{{ url_for('banking.deposit') }}" class="card">
+            <h3>💰 Deposit Money</h3>
+            <p>Add funds to your bank account.</p>
+        </a>
+
+        <a href="{{ url_for('banking.withdraw') }}" class="card">
+            <h3>💳 Withdraw Money</h3>
+            <p>Withdraw money safely and conveniently.</p>
+        </a>
+
+        <a href="{{ url_for('banking.transfer') }}" class="card">
+            <h3>↔️ Transfer Money</h3>
+            <p>Transfer funds between bank accounts.</p>
+        </a>
+
+        <a href="{{ url_for('banking.history') }}" class="card">
+            <h3>📊 Transaction History</h3>
+            <p>View and track your transaction records.</p>
+        </a>
+
+        <a href="{{ url_for('banking.manage_account') }}" class="card">
+            <h3>⚙️ Account Management</h3>
+            <p>Freeze, unfreeze or close your account.</p>
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>🏦 BankSim</h2>
+            <p>
+                Smart Banking Management System
+            </p>
+            <p>
+                Making banking simple, secure and convenient.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="{{ url_for('banking.home') }}">Dashboard</a>
+            <a href="{{ url_for('banking.create_account') }}">Create Account</a>
+            <a href="{{ url_for('banking.history') }}">Transaction History</a>
+        </div>
+
+        <div class="footer-services">
+            <h3>Our Services</h3>
+            <p>Deposit & Withdraw</p>
+            <p>Money Transfer</p>
+            <p>Account Management</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 BankSim. All Rights Reserved.</p>
+        <p>Designed for Smart & Secure Banking.</p>
+    </div>
+</footer>
+
+</body>
+</html>
